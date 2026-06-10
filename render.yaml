@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: vantage
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste your Neon (or other Postgres) connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENROUTER_API_KEY
+        sync: false # optional — users can also bring their own key in Settings
+      - key: DEFAULT_MODEL
+        value: openrouter/auto
+      - key: APP_URL
+        sync: false # set to your Render URL after first deploy, e.g. https://vantage-xxxx.onrender.com
+      - key: NODE_VERSION
+        value: "20"

@@ -1,0 +1,16 @@
+{
+  "name": "vantage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vantage — track evolving news events with AI-generated briefings, timelines, charts and outlooks.",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "build": "npm run install:all && npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
